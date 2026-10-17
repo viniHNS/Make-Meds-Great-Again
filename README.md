@@ -4,14 +4,13 @@
 
 Better healing for SPT 4.1.6: walk during surgery, sprint on painkillers, stronger medical kits and a new painkiller.
 
-![Version](https://img.shields.io/badge/version-1.3.0-orange?style=flat)
+![Version](https://img.shields.io/badge/version-1.3.1-orange?style=flat)
 ![SPT](https://img.shields.io/badge/SPT-4.1.6-blue?style=flat)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat&logo=dotnet)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 
 [Features](#features) · [Install](#install) · [Paracetamol](#paracetamol) · [Configuration](#configuration) · [Build](#build-from-source)
 
-**English** · [Português](README_BR.md)
 
 </div>
 

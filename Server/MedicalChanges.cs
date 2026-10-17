@@ -8,10 +8,7 @@ using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace MakeMedsGreatAgain;
 
-/// <summary>
-/// Applies the config.json changes to the vanilla medical items.
-/// </summary>
-[Injectable(TypePriority = OnLoadOrder.PostLoad + 1)]
+[Injectable(TypePriority = OnLoadOrder.Preload + 2)]
 public class MedicalChanges(
     ISptLogger<MedicalChanges> logger,
     TemplateTable templateTable,

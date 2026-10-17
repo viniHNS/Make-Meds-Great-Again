@@ -6,7 +6,7 @@ using MakeMedsGreatAgain.Patches;
 namespace MakeMedsGreatAgain
 {
     // Same GUID as the 4.0 release, so existing F12 settings are kept.
-    [BepInPlugin("com.vinihns.makeMedsGreatAgain", "Make Meds Great Again!", "1.3.0")]
+    [BepInPlugin("com.vinihns.makeMedsGreatAgain", "Make Meds Great Again!", "1.3.1")]
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource LogSource;
