@@ -1,0 +1,81 @@
+{
+  "debug": false, // log every change
+
+  "paracetamol": {
+    "price": 5532, // Therapist, roubles
+    "lootMultiplier": 0.5 // relative to Analgin, 0 = no loot
+  },
+
+  // 0 = game value
+  "uses": {
+    "calocB": 5, // game: 3
+    "armyBandage": 4, // game: 2
+    "analgin": 10, // game: 4
+    "augmentin": 15, // game: 1
+    "ibuprofen": 20, // game: 8
+    "vaseline": 10, // game: 3
+    "goldenStar": 15, // game: 5
+    "aluminumSplint": 10, // game: 3
+    "cms": 10, // game: 3
+    "surv12": 15 // game: 9
+  },
+
+  // % of max HP a limb keeps after surgery, 100 = no penalty
+  "limbMaxHp": {
+    "cms": { "min": 25, "max": 45 },
+    "surv12": { "min": 60, "max": 72 },
+    "medKits": { "min": 25, "max": 45 }
+  },
+
+  // cost = HP taken from the kit
+  "medKits": {
+    "grizzly": {
+      "enabled": true,
+      "hp": 2250, // game: 1800
+      "heavyBleeding": { "enabled": true, "cost": 200 },
+      "lightBleeding": { "enabled": true, "cost": 100 },
+      "fracture": { "enabled": true, "cost": 200 },
+      "surgery": { "enabled": true, "cost": 550 }
+    },
+    "ai2": {
+      "enabled": true,
+      "hp": 200, // game: 100
+      "heavyBleeding": { "enabled": true, "cost": 100 },
+      "lightBleeding": { "enabled": true, "cost": 30 },
+      "fracture": { "enabled": true, "cost": 100 },
+      "surgery": { "enabled": true, "cost": 200 }
+    },
+    "carKit": {
+      "enabled": true,
+      "hp": 250, // game: 220
+      "heavyBleeding": { "enabled": true, "cost": 100 },
+      "lightBleeding": { "enabled": true, "cost": 50 },
+      "fracture": { "enabled": true, "cost": 100 },
+      "surgery": { "enabled": true, "cost": 200 }
+    },
+    "salewa": {
+      "enabled": true,
+      "hp": 450, // game: 400
+      "heavyBleeding": { "enabled": true, "cost": 175 },
+      "lightBleeding": { "enabled": true, "cost": 40 },
+      "fracture": { "enabled": true, "cost": 100 },
+      "surgery": { "enabled": true, "cost": 400 }
+    },
+    "ifak": {
+      "enabled": true,
+      "hp": 400, // game: 300
+      "heavyBleeding": { "enabled": true, "cost": 175 },
+      "lightBleeding": { "enabled": true, "cost": 30 },
+      "fracture": { "enabled": true, "cost": 180 },
+      "surgery": { "enabled": true, "cost": 350 }
+    },
+    "afak": {
+      "enabled": true,
+      "hp": 420, // game: 400
+      "heavyBleeding": { "enabled": true, "cost": 175 },
+      "lightBleeding": { "enabled": true, "cost": 30 },
+      "fracture": { "enabled": true, "cost": 180 },
+      "surgery": { "enabled": true, "cost": 370 }
+    }
+  }
+}

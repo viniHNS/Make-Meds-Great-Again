@@ -29,7 +29,6 @@ public class ParacetamolLoader(
     private static readonly MongoId ParacetamolId = new("6990c74d8f7e024b8aee1a40");
     private static readonly MongoId TherapistOfferId = new("6990c875d1965e370c50c144");
 
-    private static readonly MongoId AnalginId = new("544fb37f4bdc2dee738b4567");
     private const string DrugsParentId = "5448f3a14bdc2d27728b4569";
     private const string HandbookPillsId = "5b47574386f77428ca22b337";
 
@@ -40,7 +39,7 @@ public class ParacetamolLoader(
         var result = customItemService.CreateItemFromClone(new NewItemFromCloneDetails
         {
             NewId = ParacetamolId,
-            ItemTplToClone = AnalginId,
+            ItemTplToClone = MedIds.Analgin,
             ParentId = DrugsParentId,
             NewItemName = "painkiller_paracetamol",
             HandbookParentId = HandbookPillsId,
@@ -63,7 +62,7 @@ public class ParacetamolLoader(
             return Task.CompletedTask;
         }
 
-        // Applied after the clone instead of through OverrideProperties, which also copies non-nullable defaults.
+        // Applied after the clone: every other property stays the same as Analgin.
         var props = templateTable.Items[ParacetamolId].Properties!;
         props.ExaminedByDefault = true;
         props.EffectsDamage = new Dictionary<DamageEffectType, EffectsDamageProperties>
@@ -71,8 +70,8 @@ public class ParacetamolLoader(
             [DamageEffectType.Pain] = new() { Delay = 0, Duration = 60, FadeOut = 15 },
         };
 
-        AddToTherapist(config.ParacetamolTraderPrice);
-        AddToStaticLoot(config.ParacetamolLootMultiplier);
+        AddToTherapist(config.Paracetamol.Price);
+        AddToStaticLoot(config.Paracetamol.LootMultiplier);
         AddToBotLoot();
 
         logger.Success("[MakeMedsGreatAgain] Paracetamol added.");
@@ -127,7 +126,7 @@ public class ParacetamolLoader(
                 foreach (var container in staticLoot.Values)
                 {
                     var distribution = container.ItemDistribution?.ToList();
-                    var analgin = distribution?.FirstOrDefault(entry => entry.Tpl == AnalginId);
+                    var analgin = distribution?.FirstOrDefault(entry => entry.Tpl == MedIds.Analgin);
                     if (distribution == null || analgin == null || distribution.Any(entry => entry.Tpl == ParacetamolId))
                     {
                         continue;
@@ -161,7 +160,7 @@ public class ParacetamolLoader(
 
             foreach (var pool in new[] { pools.Backpack, pools.Pockets, pools.SecuredContainer, pools.SpecialLoot, pools.TacticalVest })
             {
-                if (pool != null && pool.TryGetValue(AnalginId, out var weight))
+                if (pool != null && pool.TryGetValue(MedIds.Analgin, out var weight))
                 {
                     pool[ParacetamolId] = weight;
                 }

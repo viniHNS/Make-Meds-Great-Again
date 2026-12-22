@@ -1,39 +1,40 @@
 using System.Reflection;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace MakeMedsGreatAgain.Patches
 {
     /// <summary>
-    /// Stops the local player from getting the movement restrictions of healing:
+    /// Removes from the local player the movement restrictions of healing:
     /// HealingLegs (surgery, can't walk) and UsingMeds (can't sprint).
+    /// The game sets both inside OnHealthEffectAdded with an inlined copy of
+    /// SetPhysicalCondition, so a patch on SetPhysicalCondition never sees them.
     /// </summary>
     internal class PhysicalConditionPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(MovementContext), nameof(MovementContext.SetPhysicalCondition));
+            return AccessTools.Method(typeof(Player), nameof(Player.OnHealthEffectAdded));
         }
 
-        [PatchPrefix]
-        private static bool Prefix(EPhysicalCondition c, ref bool __result, Player ____player)
+        [PatchPostfix]
+        private static void Postfix(Player __instance)
         {
-            if (____player == null || !____player.IsYourPlayer || ____player is HideoutPlayer)
+            if (!__instance.IsYourPlayer || __instance.TryCast<HideoutPlayer>() != null)
             {
-                return true;
+                return;
             }
 
-            var skip = (c == EPhysicalCondition.HealingLegs && Plugin.CanWalkInSurgery.Value)
-                || (c == EPhysicalCondition.UsingMeds && Plugin.CanSprintUsingMeds.Value);
-
-            if (skip)
+            if (Plugin.CanWalkInSurgery.Value)
             {
-                __result = false;
-                return false;
+                __instance.MovementContext.SetPhysicalCondition(EPhysicalCondition.HealingLegs, false);
             }
 
-            return true;
+            if (Plugin.CanSprintUsingMeds.Value)
+            {
+                __instance.MovementContext.SetPhysicalCondition(EPhysicalCondition.UsingMeds, false);
+            }
         }
     }
 }

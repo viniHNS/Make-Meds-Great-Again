@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <RootNamespace>MakeMedsGreatAgain</RootNamespace>
-    <Version>1.3.1</Version>
+    <Version>1.4.0</Version>
     <Authors>viniHNS</Authors>
     <Company>viniHNS</Company>
     <Product>Make-Meds-Great-Again</Product>
@@ -17,9 +17,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="SPTushonka.Common" Version="4.1.6" />
-    <PackageReference Include="SPTushonka.DI" Version="4.1.6" />
-    <PackageReference Include="SPTushonka.Server.Core" Version="4.1.6" />
+    <PackageReference Include="SPTushonka.Common" Version="5.0.0" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.0" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,16 +29,16 @@
 
   <ItemGroup>
     <_ContentIncludedByDefault Remove="dist\package.json" />
-    <Content Update="config.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="config.jsonc" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <PropertyGroup>
-    <SptModsDir>D:\Jogos\SPT4.1\SPT_Runtime\user\mods</SptModsDir>
+    <SptModsDir>D:\Jogos\SPT5\SPT_Runtime\user\mods</SptModsDir>
   </PropertyGroup>
 
-  <!-- Deploy to the local SPT install for testing. Overwrites the installed config.json. -->
+  <!-- Deploy to the local SPT install for testing. Overwrites the installed config.jsonc. -->
   <Target Name="DeployToSpt" AfterTargets="Build" Condition="Exists('$(SptModsDir)')">
-    <Copy SourceFiles="$(TargetPath);$(TargetDir)config.json" DestinationFolder="$(SptModsDir)\$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)config.jsonc" DestinationFolder="$(SptModsDir)\$(AssemblyName)" />
     <Message Text="--- Deployed server mod to $(SptModsDir)\$(AssemblyName) ---" Importance="high" />
   </Target>
 
@@ -52,10 +52,10 @@
     <Message Text="--- Starting Mod packaging for distribution ---" Importance="high" />
     <RemoveDir Directories="$(TempPackageDir)" />
     <MakeDir Directories="$(ModPackageDir)" />
-    <Copy SourceFiles="$(TargetPath);$(TargetDir)config.json" DestinationFolder="$(ModPackageDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)config.jsonc" DestinationFolder="$(ModPackageDir)" />
 
     <MakeDir Directories="$(TempPackageDir)\BepInEx\plugins" />
-    <Copy SourceFiles="$(ProjectDir)..\Client\bin\$(Configuration)\netstandard2.1\$(AssemblyName).dll" DestinationFolder="$(TempPackageDir)\BepInEx\plugins" />
+    <Copy SourceFiles="$(ProjectDir)..\Client\bin\$(Configuration)\net10.0\$(AssemblyName).dll" DestinationFolder="$(TempPackageDir)\BepInEx\plugins" />
     <ZipDirectory SourceDirectory="$(TempPackageDir)" DestinationFile="$(ProjectDir)..\$(ZipFileName)" Overwrite="true" />
 
     <RemoveDir Directories="$(TempPackageDir)" />
